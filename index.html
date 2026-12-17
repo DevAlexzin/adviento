@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7e3e4">
+<title>Adviento para Mimi&lt;3</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7e3e4;
+  --ink: #492339;
+  --wine: #792f41;
+  --gold: #e2bf79;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #fff9ed, transparent 65%), var(--paper);
+  color: var(--ink);
+  font-family: Georgia, serif;
+}
+main { width: min(100% - 2rem, 36rem); margin: auto; padding: 2.4rem 0; }
+header { text-align: center; margin-bottom: 1.8rem; }
+h1, h2 { font-weight: normal; line-height: 1.02; }
+h1 { font-size: clamp(3.2rem, 10vw, 5rem); margin: .5rem 0; }
+h2 { font-size: clamp(2.4rem, 8vw, 3.8rem); margin: .6rem 0; }
+p { line-height: 1.55; }
+.label {
+  color: var(--wine);
+  font: 700 .72rem/1.4 system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.subtitle { margin: .7rem 0; font-style: italic; }
+button { color: inherit; cursor: pointer; font: inherit; }
+button:focus-visible { outline: 3px solid #ae6253; outline-offset: 4px; }
+#intro { padding-top: clamp(1.5rem, 10vh, 6rem); }
+.intro-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.intro-actions .back { margin-bottom: 0; }
+.intro-actions .intro-next { background: var(--ink); color: #fff8ea; }
+
+.dedication {
+  width: min(100%, 27rem);
+  margin: 0 auto 1.8rem;
+  padding: 1rem clamp(.9rem, 4vw, 1.75rem) 1.2rem;
+  border: 1px solid #bda075;
+  border-radius: .65rem;
+  background: linear-gradient(150deg, #fffaf0, #f6e9da);
+  box-shadow: inset 0 0 0 4px #fffaf0, 0 6px 18px #51273412;
+  text-align: center;
+}
+.dedication-mark {
+  color: var(--wine);
+  font-size: .9rem;
+}
+.dedication-text {
+  margin: .35rem 0 0;
+  font-size: clamp(.97rem, 3.5vw, 1.08rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.dedication-text.is-writing {
+  display: grid;
+}
+.dedication-text.is-writing > span { grid-area: 1 / 1; }
+.dedication-original.is-reserved { opacity: 0; }
+.dedication-typed::after {
+  content: "";
+  display: inline-block;
+  height: .95em;
+  border-inline-end: 1px solid var(--wine);
+  vertical-align: -.12em;
+}
+
+.door {
+  display: flex;
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  padding: .55rem;
+  border: .3rem solid #253d34;
+  border-radius: 8rem 8rem .45rem .45rem / 5rem 5rem .45rem .45rem;
+  background: radial-gradient(ellipse at center, #f8dc9c, #572d34);
+  box-shadow: 0 18px 36px #51273435, inset 0 0 0 1px var(--gold);
+  perspective: 850px;
+}
+.leaf {
+  position: relative;
+  flex: 1;
+  border: 1px solid #ab9b6b;
+  background: linear-gradient(115deg, #3e6554, #234439 50%, #19342a);
+  transition: transform 680ms ease-in-out;
+}
+.leaf-left { border-radius: 7rem 0 0 0 / 4rem 0 0 0; transform-origin: left; }
+.leaf-right {
+  border-radius: 0 7rem 0 0 / 0 4rem 0 0;
+  transform-origin: right;
+  background: linear-gradient(245deg, #3e6554, #234439 50%, #19342a);
+}
+.leaf::before {
+  content: "";
+  position: absolute;
+  inset: 14% 15% 12%;
+  border: 1px solid #bda271;
+  border-radius: 48% 48% 0 0 / 16% 16% 0 0;
+  box-shadow: inset 0 0 0 .32rem #1d392e, inset 0 0 0 calc(.32rem + 1px) #8c865b;
+}
+.leaf::after {
+  content: "";
+  position: absolute;
+  top: 57%;
+  width: .72rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff0c2, #b78542 70%);
+}
+.leaf-left::after { right: .6rem; }
+.leaf-right::after { left: .6rem; }
+.door.opening .leaf-left { transform: rotateY(-73deg); }
+.door.opening .leaf-right { transform: rotateY(73deg); }
+.door-star {
+  position: absolute;
+  z-index: 1;
+  inset: 15% 0 auto;
+  pointer-events: none;
+  color: #f4d896;
+  text-shadow: 0 0 18px #e2bf79a0;
+  font-size: 1.8rem;
+  transition: opacity 220ms ease;
+}
+.door.opening .door-star { opacity: 0; }
+.music { margin-top: 1.6rem; text-align: center; }
+.music button {
+  border: 1px solid #967350;
+  border-radius: 99px;
+  padding: .55rem .95rem;
+  background: #fff8ea;
+}
+.music button:hover { background: #ead9be; }
+.music small { display: block; margin-top: .55rem; }
+.music-error { font-size: .9rem; }
+.hint { text-align: center; font-size: .95rem; margin-top: 1.45rem; }
+.back, .close {
+  border: 1px solid #a98362;
+  border-radius: 99px;
+  background: #fff8ea;
+  padding: .55rem .95rem;
+}
+.back { margin-bottom: 1.4rem; }
+.days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .38rem;
+  padding: .55rem;
+  border: 1px solid #98634c;
+  border-radius: .55rem;
+  background: #5a2936;
+  box-shadow: 0 12px 30px #51273428;
+}
+.day {
+  position: relative;
+  min-height: 3.25rem;
+  aspect-ratio: 1;
+  border: 1px solid #e2bf7975;
+  border-radius: .22rem;
+  background: linear-gradient(145deg, #974257, #702637);
+  color: #fff3d9;
+  box-shadow: inset 0 0 0 3px #762d41;
+  font-size: clamp(1.25rem, 5vw, 2.3rem);
+}
+.day:hover, .day:focus-visible { background: #a54b60; }
+.day[data-opened] { background: #994671; box-shadow: inset 0 0 0 3px #773655; }
+.day[data-opened]::after {
+  content: '✦';
+  position: absolute;
+  right: .24rem;
+  top: .17rem;
+  font-size: .65rem;
+  color: var(--gold);
+}
+.day[data-locked] { background: #622d3b; color: #f0d9c2; }
+dialog {
+  max-width: min(29rem, calc(100% - 2rem));
+  border: 1px solid #b89664;
+  border-radius: .6rem;
+  padding: 1.6rem;
+  background: #fff8eb;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 12px 55px #26181155;
+}
+dialog::backdrop { background: #24191bbb; }
+dialog h2 { font-size: 2rem; }
+dialog .close { margin-top: .65rem; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .leaf { transition: none; }
+}
+#design svg { display:block; width:100%; border-radius:12px; }
+#design:not(:empty) { margin-top:1rem; }
+dialog { width:29rem; padding:clamp(1rem,4vw,1.6rem); }
+dialog p { margin:.75rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <section id="intro" aria-label="Dedicatoria para Mimi&lt;3">
+    <div class="dedication">
+      <span class="dedication-mark" aria-hidden="true">✦</span>
+      <p class="dedication-text"><span class="dedication-original">Hola, Mimi&lt;3. Este diciembre te regalo 25 ideas de maquillaje. Hay flores, estrellas y un poquito de magia para tus ojos. Espero que te diviertas probándolas tanto como yo imaginándolas para ti.</span></p>
+    </div>
+    <div class="intro-actions">
+      <button type="button" class="back intro-next" id="continue-to-door">Continuar →</button>
+    </div>
+  </section>
+  <section id="welcome" aria-labelledby="title" hidden>
+    <header>
+      <p class="label">Una sorpresa cada día</p>
+      <h1 id="title">Para Mimi&lt;3</h1>
+      <p class="subtitle">Con cariño, Daniel</p>
+    </header>
+    <button class="door" id="door" aria-label="Abrir la puerta del calendario" aria-describedby="door-hint">
+      <span class="leaf leaf-left" aria-hidden="true"></span>
+      <span class="leaf leaf-right" aria-hidden="true"></span>
+      <span class="door-star" aria-hidden="true">✦</span>
+    </button>
+    <p class="hint" id="door-hint">Toca la puerta para descubrir tu calendario.</p>
+  </section>
+  <section id="calendar" aria-labelledby="calendar-title" hidden>
+    <button class="back" id="back">← Volver a la puerta</button>
+    <header>
+      <p class="label">Del 1 al 25 de diciembre</p>
+      <h2 id="calendar-title" tabindex="-1">Calendario de Adviento</h2>
+      <p class="subtitle">Veinticinco maquillajes para ti, Mimi&lt;3.</p>
+    </header>
+    <div class="days" id="days" role="group" aria-label="Días del calendario"></div>
+    <p class="hint">Cada casilla se abre a partir de su fecha.</p>
+  </section>
+  <footer class="music" aria-label="Música de fondo">
+    <audio id="soundtrack" src="assets/luces.mp3" preload="auto" autoplay loop></audio>
+    <button type="button" id="music-toggle">♫ Escuchar música</button>
+    <small>Luces para Mimi&lt;3</small>
+    <p id="music-error" class="music-error" role="status" hidden></p>
+  </footer>
+</main>
+<dialog id="note" aria-labelledby="note-title" aria-describedby="note-text">
+  <p class="label" id="note-date"></p>
+  <h2 id="note-title"></h2>
+  <div id="design"></div>
+  <p id="note-text"></p>
+  <form method="dialog"><button class="close" autofocus>Cerrar</button></form>
+</dialog>
+<script src="looks.js"></script>
+<script src="makeup.js"></script>
+<script>
+const intro = document.querySelector('#intro');
+const dedication = intro.querySelector('.dedication-text');
+const original = dedication.querySelector('.dedication-original');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AudioEngine = window.AudioContext || window.webkitAudioContext;
+let typingTimer;
+let typingContext;
+let typingClick;
+
+function enableTypingSound() {
+  if (!AudioEngine) return;
+  try {
+    typingContext ??= new AudioEngine();
+    if (!typingClick) {
+      typingClick = typingContext.createBuffer(1, Math.ceil(typingContext.sampleRate * .045), typingContext.sampleRate);
+      const samples = typingClick.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) {
+        const time = i / typingContext.sampleRate;
+        const press = Math.exp(-time * 210);
+        const release = time >= .017 ? .32 * Math.exp(-(time - .017) * 330) : 0;
+        const snap = (Math.random() * 2 - 1) * (press + release);
+        const body = Math.sin(2 * Math.PI * 185 * time) * Math.exp(-time * 130);
+        samples[i] = .21 * snap + .17 * body;
+      }
+    }
+    if (typingContext.state === 'suspended') void typingContext.resume().catch(() => {});
+  } catch {
+    // La dedicatoria puede mostrarse aunque el navegador no reproduzca el sonido.
+  }
+}
+
+function playKey() {
+  if (typingContext?.state !== 'running' || !typingClick) return;
+  const key = typingContext.createBufferSource();
+  key.buffer = typingClick;
+  key.playbackRate.value = .85 + Math.random() * .3;
+  key.connect(typingContext.destination);
+  key.onended = () => key.disconnect();
+  key.start();
+}
+
+function finishDedication() {
+  clearTimeout(typingTimer);
+  dedication.querySelector('.dedication-typed')?.remove();
+  original.classList.remove('is-reserved');
+  dedication.classList.remove('is-writing');
+}
+
+function writeDedication() {
+  finishDedication();
+  enableTypingSound();
+  const letters = Array.from(original.textContent);
+  const typed = document.createElement('span');
+  typed.className = 'dedication-typed';
+  typed.setAttribute('aria-hidden', 'true');
+  dedication.classList.add('is-writing');
+  original.classList.add('is-reserved');
+  dedication.append(typed);
+
+  let index = 0;
+  function revealLetter() {
+    const letter = letters[index++];
+    typed.textContent += letter;
+    if (letter.trim()) playKey();
+    if (index < letters.length) {
+      const delay = letter === '.' ? 350 : letter === ',' ? 160 : 64;
+      typingTimer = setTimeout(revealLetter, delay);
+    } else {
+      finishDedication();
+    }
+  }
+  typingTimer = setTimeout(revealLetter, 220);
+}
+
+if (!reducedMotion) {
+  writeDedication();
+  // Si el navegador exige interacción, el siguiente carácter puede sonar
+  // tras el primer toque o pulsación, sin reiniciar la dedicatoria.
+  const unlockTypingSound = () => {
+    if (dedication.classList.contains('is-writing')) enableTypingSound();
+  };
+  document.addEventListener('pointerup', unlockTypingSound, { once: true });
+  document.addEventListener('keydown', unlockTypingSound, { once: true });
+}
+
+document.querySelector('#continue-to-door').addEventListener('click', () => {
+  finishDedication();
+  if (typingContext) void typingContext.close().catch(() => {});
+  intro.hidden = true;
+  welcome.hidden = false;
+  door.focus();
+});
+
+
+
+const calendarYear = 2026;
+const peruDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Lima', year: 'numeric', month: 'numeric', day: 'numeric'
+});
+const storageKey = `adviento-mimi-${calendarYear}`;
+const opened = new Set();
+try {
+  for (const day of JSON.parse(localStorage.getItem(storageKey) || '[]')) {
+    if (Number.isInteger(day) && day >= 1 && day <= surprises.length) opened.add(day);
+  }
+} catch {
+  // Las sorpresas siguen disponibles si el navegador restringe el almacenamiento.
+}
+
+const welcome = document.querySelector('#welcome');
+const calendar = document.querySelector('#calendar');
+const door = document.querySelector('#door');
+const days = document.querySelector('#days');
+const note = document.querySelector('#note');
+const soundtrack = document.querySelector('#soundtrack');
+const musicToggle = document.querySelector('#music-toggle');
+const musicError = document.querySelector('#music-error');
+
+let startMusicOnDoor = true;
+soundtrack.addEventListener('playing', () => {
+  startMusicOnDoor = false;
+  musicToggle.textContent = 'Pausar música';
+  musicError.hidden = true;
+});
+soundtrack.addEventListener('pause', () => {
+  musicToggle.textContent = '♫ Escuchar música';
+});
+async function playMusic() {
+  musicError.hidden = true;
+  try {
+    await soundtrack.play();
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    musicError.hidden = false;
+    musicError.textContent = 'No se pudo reproducir la música. Intenta de nuevo.';
+  }
+}
+
+musicToggle.addEventListener('click', () => {
+  startMusicOnDoor = false;
+  if (soundtrack.paused) {
+    void playMusic();
+  } else {
+    soundtrack.pause();
+  }
+});
+
+function availableDays() {
+  const date = Object.fromEntries(peruDate.formatToParts(new Date()).map(({ type, value }) => [type, Number(value)]));
+  if (date.year > calendarYear) return surprises.length;
+  if (date.year < calendarYear || date.month < 12) return 0;
+  return Math.min(date.day, surprises.length);
+}
+
+function updateDay(button, day, available) {
+  button.toggleAttribute('data-locked', !available);
+  button.toggleAttribute('data-opened', opened.has(day));
+  const state = !available ? ' · pendiente' : opened.has(day) ? ' · abierta' : '';
+  button.setAttribute('aria-label', `${day} de diciembre${state}`);
+}
+
+function showSurprise(button, day) {
+  const available = day <= availableDays();
+  const [title, message] = surprises[day - 1];
+  if (available) {
+    opened.add(day);
+    try { localStorage.setItem(storageKey, JSON.stringify([...opened])); } catch {}
+  }
+  updateDay(button, day, available);
+  document.querySelector('#note-date').textContent = `${day} de diciembre`;
+  document.querySelector('#note-title').textContent = available ? title : 'Todavía está cerrada';
+  document.querySelector('#note-text').textContent = available ? message : `Tu sorpresa estará disponible el ${day} de diciembre de ${calendarYear}.`;
+  document.querySelector("#design").innerHTML = available ? makeup(surprises[day - 1]) : "";
+  note.showModal();
+  note.scrollTop = 0;
+}
+
+const buttons = surprises.map((_, index) => {
+  const day = index + 1;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'day';
+  button.textContent = day;
+  button.addEventListener('click', () => showSurprise(button, day));
+  days.append(button);
+  return button;
+});
+
+function refreshDays() {
+  const count = availableDays();
+  buttons.forEach((button, index) => updateDay(button, index + 1, index < count));
+}
+document.addEventListener('visibilitychange', refreshDays);
+
+door.addEventListener('click', () => {
+  if (door.classList.contains('opening')) return;
+  door.classList.add('opening');
+  if (startMusicOnDoor) {
+    startMusicOnDoor = false;
+    if (soundtrack.paused) void playMusic();
+  }
+  const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 680;
+  setTimeout(() => {
+    refreshDays();
+    welcome.hidden = true;
+    calendar.hidden = false;
+    document.querySelector('#calendar-title').focus();
+  }, delay);
+});
+document.querySelector('#back').addEventListener('click', () => {
+  calendar.hidden = true;
+  door.classList.remove('opening');
+  welcome.hidden = false;
+  door.focus();
+});
+</script>
+</body>
+</html>
